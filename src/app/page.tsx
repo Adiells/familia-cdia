@@ -222,6 +222,22 @@ export default function Home() {
       />
 
       <main className="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-4 pb-6 sm:px-6">
+        <section className="sr-only">
+          <h1>
+            Família CDIA — Árvore de Apadrinhamento de Ciência de Dados e
+            Inteligência Artificial (CI/UFPB)
+          </h1>
+          <p>
+            Plataforma interativa de genealogia acadêmica e apadrinhamento do
+            curso de Ciência de Dados e Inteligência Artificial (CDIA) do Centro
+            de Informática (CI) da Universidade Federal da Paraíba (UFPB).
+            Explore atualmente {stats.totalStudents} estudantes e{" "}
+            {stats.totalSponsorships} vínculos de apadrinhamento distribuídos em{" "}
+            {Object.keys(stats.byCohort).length} gerações, pesquise por
+            padrinhos e afilhados e navegue pelo ranking de linhagens.
+          </p>
+        </section>
+
         {activeTab === "tree" && (
           <div className="relative flex h-[calc(100dvh-11.5rem)] min-h-[480px] w-full flex-1 sm:h-[calc(100vh-13.5rem)] sm:min-h-[600px]">
             <FamilyTreeCanvas

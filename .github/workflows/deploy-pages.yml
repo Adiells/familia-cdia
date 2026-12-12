@@ -20,6 +20,8 @@ jobs:
     env:
       NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || secrets.NEXT_PUBLIC_API_URL || 'https://familia-cdia-api-el3dwgsjma-uc.a.run.app' }}
       PAGES_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+      PAGES_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -37,7 +39,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Set base path
+      - name: Set base path and site URL
         shell: bash
         run: |
           if [[ "$PAGES_BASE_PATH" == "." ]]; then
@@ -49,6 +51,12 @@ jobs:
           fi
           echo "Resolved GitHub Pages base_path: '$base_path'"
           echo "NEXT_PUBLIC_BASE_PATH=$base_path" >> "$GITHUB_ENV"
+
+          site_url="${PAGES_SITE_URL:-${{ steps.pages.outputs.base_url }}}"
+          site_url="${site_url:-https://familiacdia.adiels.me}"
+          site_url="${site_url%/}"
+          echo "Resolved GitHub Pages site_url: '$site_url'"
+          echo "NEXT_PUBLIC_SITE_URL=$site_url" >> "$GITHUB_ENV"
 
       - name: Build static export
         run: npm run build:pages
